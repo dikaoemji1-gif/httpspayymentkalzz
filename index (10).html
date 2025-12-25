@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kallz Payment</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0f0f0f;color:#fff;display:flex;justify-content:center}
+.container{width:100%;max-width:420px;padding:20px}
+.profile{text-align:center;margin:30px 0}
+.profile img{width:110px;height:110px;border-radius:50%;border:4px solid #fff}
+.username{font-size:28px;font-weight:700}
+.desc{font-size:14px;color:#bbb}
+.btn{width:100%;padding:16px;border:none;border-radius:14px;margin-top:12px;font-weight:600;cursor:pointer}
+.btn-primary{background:#fff;color:#000}
+.btn-wa{background:#25D366;color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center}
+.modal.active{display:flex}
+.box{background:#fff;color:#000;padding:25px;border-radius:20px;width:90%;max-width:360px;text-align:center}
+.qr{width:100%;max-width:240px;border-radius:14px}
+.footer{margin-top:25px;text-align:center;font-size:11px;color:#777}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="profile">
+    <img src="https://files.catbox.moe/shobpo">
+    <div class="username">kallz</div>
+    <div class="desc">payyment real kallz</div>
+  </div>
+
+  <!-- TOMBOL + BACAAN SUDAH DITUKAR -->
+  <button class="btn btn-primary" onclick="openModal('qrisdana')">QRIS DANA</button>
+  <button class="btn btn-primary" onclick="openModal('qrisall')">QRIS SELAIN DANA</button>
+
+  <a href="https://wa.me/6285691676680" target="_blank">
+    <button class="btn btn-wa">WhatsApp Admin</button>
+  </a>
+
+  <div class="footer">
+    © 2025 Kallz Payment<br>
+    Developed by dikaa
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="box">
+
+    <!-- ISI + BACAAN SUDAH DITUKAR -->
+    <div id="qrisdana" style="display:none">
+      <h3>QRIS DANA</h3>
+      <img src="https://files.catbox.moe/cvv45o.jpg" class="qr">
+      <p>Scan untuk pembayaran</p>
+    </div>
+
+    <div id="qrisall" style="display:none">
+      <h3>QRIS SELAIN DANA</h3>
+      <img src="https://files.catbox.moe/88bk2t.jpg" class="qr">
+      <p>Scan untuk pembayaran</p>
+    </div>
+
+    <button class="btn btn-primary" onclick="closeModal()">Tutup</button>
+  </div>
+</div>
+
+<script>
+function openModal(type){
+  document.getElementById('modal').classList.add('active');
+  document.getElementById('qrisall').style.display='none';
+  document.getElementById('qrisdana').style.display='none';
+  document.getElementById(type).style.display='block';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('active');
+}
+</script>
+
+</body>
+</html>
